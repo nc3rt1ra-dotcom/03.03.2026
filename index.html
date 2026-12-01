@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3 marca 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      color: #1f1e21;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: clamp(24px, 6.5vh, 68px);
+      padding-bottom: 24px;
+      overflow: hidden;
+      background-color: #e7e5e2;
+      background-size: cover;
+      background-position: center;
+      transition: background-image 1s ease-in-out;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(238, 236, 233, 0.78) 0%,
+        rgba(238, 236, 233, 0.56) 52%,
+        rgba(238, 236, 233, 0.28) 100%
+      );
+      z-index: 0;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(31, 30, 33, 0.06) 1px, transparent 0);
+      background-size: 3px 3px;
+      z-index: 0;
+    }
+
+    #love-words-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .floating-word {
+      position: absolute;
+      top: -40px;
+      color: rgba(31, 30, 33, 0.2);
+      font-style: italic;
+      white-space: nowrap;
+      user-select: none;
+      animation: driftDown linear forwards;
+    }
+
+    @keyframes driftDown {
+      0% {
+        transform: translateY(0);
+        opacity: 0;
+      }
+      15% {
+        opacity: 1;
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(108vh);
+        opacity: 0;
+      }
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 1.45rem 1.65rem 1.6rem;
+      max-width: 520px;
+      width: 90%;
+      background: rgba(247, 246, 244, 0.68);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(31, 30, 33, 0.22);
+      border-radius: 2px;
+      box-shadow: 0 14px 36px rgba(31, 30, 33, 0.12);
+    }
+
+    .top-note {
+      font-size: 1.05rem;
+      font-style: italic;
+      letter-spacing: 0.04em;
+      color: rgba(31, 30, 33, 0.78);
+      margin-bottom: 0.9rem;
+    }
+
+    .timer {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.65rem;
+    }
+
+    .time-box {
+      padding: 0.6rem 0.2rem;
+      border-top: 1px solid rgba(31, 30, 33, 0.22);
+      border-bottom: 1px solid rgba(31, 30, 33, 0.22);
+    }
+
+    .time-value {
+      display: block;
+      font-size: 2.05rem;
+      font-weight: 500;
+      line-height: 1.1;
+      color: #19181b;
+    }
+
+    .time-label {
+      display: block;
+      font-size: 0.85rem;
+      font-style: italic;
+      letter-spacing: 0.05em;
+      color: rgba(31, 30, 33, 0.72);
+      margin-top: 0.25rem;
+    }
+
+    @media (max-width: 420px) {
+      .time-value { font-size: 1.65rem; }
+      .card { padding: 1.25rem 1.1rem 1.4rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="love-words-layer"></div>
+
+  <main class="card">
+    <p class="top-note">razem już ^^</p>
+
+    <div class="timer">
+      <div class="time-box">
+        <span class="time-value" id="days">0</span>
+        <span class="time-label">dni</span>
+      </div>
+      <div class="time-box">
+        <span class="time-value" id="hours">00</span>
+        <span class="time-label">godzin</span>
+      </div>
+      <div class="time-box">
+        <span class="time-value" id="minutes">00</span>
+        <span class="time-label">minut</span>
+      </div>
+      <div class="time-box">
+        <span class="time-value" id="seconds">00</span>
+        <span class="time-label">sekund</span>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const seasonBackgrounds = {
+      winter: 'winter.jpg .JPG',
+      spring: 'spring.jpg .JPG',
+      summer: 'summer.jpg .JPG',
+      autumn: 'autumn.jpg.JPG'
+    };
+
+    function applySeasonalBackground() {
+      const month = new Date().getMonth();
+      let season = 'winter';
+      if (month >= 2 && month <= 4) season = 'spring';
+      else if (month >= 5 && month <= 7) season = 'summer';
+      else if (month >= 8 && month <= 10) season = 'autumn';
+
+      document.body.style.backgroundImage = `url("${seasonBackgrounds[season]}")`;
+    }
+
+    const startDate = new Date(2026, 2, 3, 0, 0, 0);
+
+    function updateCounter() {
+      const now = new Date();
+      const diff = Math.max(0, now - startDate);
+
+      const totalSeconds = Math.floor(diff / 1000);
+      const days = Math.floor(totalSeconds / 86400);
+      const hours = Math.floor((totalSeconds % 86400) / 3600);
+      const minutes = Math.floor((totalSeconds % 3600) / 60);
+      const seconds = totalSeconds % 60;
+
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('minutes').textContent = String(minutes).padStart(2, '0');
+      document.getElementById('seconds').textContent = String(seconds).padStart(2, '0');
+    }
+
+    const phrases = [
+      "Kocham Cię",
+      "Я люблю тебя",
+      "Я тебе кохаю",
+      "I love you",
+      "Je t'aime",
+      "Ti amo",
+      "Ich liebe dich",
+      "Te quiero",
+      "Eu te amo",
+      "愛してる",
+      "사랑해",
+      "Seni seviyorum",
+      "Σ' αγαπώ",
+      "Miluji tě",
+      "Jeg elsker dig",
+      "Jag älskar dig",
+      "Ik hou van jou",
+      "Mahal kita",
+      "Aloha au iā ʻoe",
+      "Aishiteru"
+    ];
+
+    const layer = document.getElementById('love-words-layer');
+
+    function spawnWord() {
+      const word = document.createElement('span');
+      word.className = 'floating-word';
+      word.textContent = phrases[Math.floor(Math.random() * phrases.length)];
+
+      const leftPos = Math.random() * 88 + 2;
+      const fontSize = (Math.random() * 0.9 + 0.95).toFixed(2);
+      const duration = (Math.random() * 10 + 16).toFixed(1);
+
+      word.style.left = `${leftPos}%`;
+      word.style.fontSize = `${fontSize}rem`;
+      word.style.animationDuration = `${duration}s`;
+
+      layer.appendChild(word);
+
+      setTimeout(() => {
+        word.remove();
+      }, duration * 1000);
+    }
+
+    applySeasonalBackground();
+    updateCounter();
+    setInterval(updateCounter, 1000);
+
+    for (let i = 0; i < 6; i++) {
+      setTimeout(spawnWord, i * 600);
+    }
+    setInterval(spawnWord, 1800);
+  </script>
+</body>
+</html>
